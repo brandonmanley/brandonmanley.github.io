@@ -1,77 +1,56 @@
 ---
 layout: default
 ---
+<div class="academic-home">
+  <header class="intro">
+    <div class="intro-copy">
+      <p class="section-label">Theoretical Nuclear Physics</p>
+      <h1>{{ site.first_name }} {{ site.last_name }}</h1>
+      <p class="intro-affiliation">
+        Postdoctoral Research Associate<br>
+        <a href="{{ site.work_url }}">University of Connecticut</a>
+      </p>
+      <p class="intro-summary">{{ page.summary }}</p>
+      <div class="site-actions">
+        <a class="site-button site-button-primary" href="{{ '/publications/' | relative_url }}">View publications <span aria-hidden="true">→</span></a>
+        <a class="site-button" href="{{ '/cv/' | relative_url }}">Curriculum vitae</a>
+      </div>
+    </div>
+    <div class="intro-portrait">
+      <img src="{{ '/assets/img/prof_pic.jpg' | relative_url }}" alt="Brandon Manley" width="1027" height="1019">
+    </div>
+  </header>
 
-<!-- about.html -->
-      <div class="post">
-        <header class="post-header">
-          <h1 class="post-title">
-            {% if site.title == "blank" -%}<span class="font-weight-bold">{{ site.first_name }}</span> {{ site.middle_name }} {{ site.last_name }}{%- else -%}{{ site.title }}{%- endif %}
-          </h1>
-          <p class="desc">{{ page.subtitle }}</p>
-        </header>
+  <div class="home-details">
+    <section class="research" aria-labelledby="research-heading">
+      <h2 id="research-heading">Research</h2>
+      {{ content }}
+    </section>
+    <section class="contact-panel" aria-labelledby="contact-heading">
+      <h2 id="contact-heading">Contact</h2>
+      <a href="mailto:{{ site.email }}">{{ site.email }}</a>
+      <address>
+        Gant South<br>
+        196 Auditorium Road, U-3046<br>
+        Storrs, CT 06269
+      </address>
+      <div class="profile-links">
+        <a href="https://inspirehep.net/authors/1904981">INSPIRE</a>
+        <a href="https://scholar.google.com/citations?user={{ site.scholar_userid }}">Google Scholar</a>
+        <a href="https://orcid.org/{{ site.orcid_id }}">ORCID</a>
+      </div>
+    </section>
+  </div>
 
-        <article>
-          {% if page.profile -%}
-          <div class="profile float-{%- if page.profile.align == 'left' -%}left{%- else -%}right{%- endif -%}">
-            {%- if page.profile.image %}
-              {%- assign profile_image_path = page.profile.image | prepend: 'assets/img/' -%}
-
-              {% if page.profile.image_circular %}
-                {%- assign profile_image_class = "img-fluid z-depth-1 rounded-circle" -%}
-              {% else %}
-                {%- assign profile_image_class = "img-fluid z-depth-1 rounded" -%}
-              {% endif %}
-
-              {% include figure.html
-              path=profile_image_path
-              class=profile_image_class
-              alt=page.profile.image
-              cache_bust=true -%}
-            {% endif -%}
-            {%- if page.profile.address %}
-            <div class="address">
-              {{ page.profile.address }}
-            </div>
-            {%- endif %}
-          </div>
-          {%- endif %}
-
-          <div class="clearfix">
-            {{ content }}
-          </div>
-
-          <!-- News -->
-          {% if page.news and site.announcements.enabled -%}
-            <h2><a href="{{ '/news/' | relative_url }}" style="color: inherit;">news</a></h2>
-            {%- include news.html limit=true %}
-          {%- endif %}
-
-          <!-- Latest posts -->
-          {% if page.latest_posts -%}
-            <h2><a href="{{ '/blog/' | relative_url }}" style="color: inherit;">latest posts</a></h2>
-            {%- include latest_posts.html %}
-          {%- endif %}
-
-          <!-- Selected papers -->
-          {% if page.selected_papers -%}
-            <h2><a href="{{ '/publications/' | relative_url }}" style="color: inherit;">selected publications</a></h2>
-            {%- include selected_papers.html %}
-          {%- endif %}
-
-          <!-- Social -->
-          {%- if page.social %}
-            <div class="social">
-              <div class="contact-icons">
-                {% include social.html %}
-              </div>
-
-              <div class="contact-note">
-                {{ site.contact_note }}
-              </div>
-
-            </div>
-          {%- endif %}
-        </article>
-
+  {% if page.selected_papers %}
+  <section class="featured-papers" aria-labelledby="selected-heading">
+    <div class="section-heading">
+      <h2 id="selected-heading">Selected papers</h2>
+      <a href="{{ '/publications/' | relative_url }}">All publications <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="publications paper-list">
+      {% bibliography -f {{ site.scholar.bibliography }} -g none -q @*[selected=true] %}
+    </div>
+  </section>
+  {% endif %}
 </div>
