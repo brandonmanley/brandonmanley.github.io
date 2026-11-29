@@ -8,7 +8,6 @@
   --global-card-bg-color: #fff;
   --academic-tint: #e8f0e9;
   --academic-button-text: #fff;
-  --academic-serif: "Instrument Serif", Georgia, serif;
 }
 
 html[data-theme='dark'] {
@@ -24,7 +23,7 @@ html[data-theme='dark'] {
 }
 
 body {
-  font-family: "DM Sans", system-ui, sans-serif;
+  font-family: Roboto, system-ui, sans-serif;
   font-weight: 400;
   line-height: 1.65;
 }
@@ -102,23 +101,22 @@ html[data-theme='dark'] #navbar {
 
 .site-main .post-title,
 .intro h1 {
-  font-family: var(--academic-serif);
-  font-weight: 400;
-  letter-spacing: -.03em;
-  line-height: .97;
+  font-weight: 700;
+  letter-spacing: -.025em;
+  line-height: 1.15;
 }
 
 .site-main .post-title {
   margin: 0;
-  font-size: clamp(3.5rem, 8vw, 6.25rem);
+  font-size: clamp(1.85rem, 4vw, 2.6rem);
 }
 
 .academic-home h2,
-.cv-overview h2 {
-  font-family: var(--academic-serif);
-  font-weight: 400;
-  font-size: clamp(2rem, 4vw, 2.9rem);
-  line-height: 1;
+.cv-overview h2,
+.section-heading h2 {
+  font-weight: 600;
+  font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+  line-height: 1.25;
 }
 
 .intro {
@@ -126,7 +124,7 @@ html[data-theme='dark'] #navbar {
   grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
   align-items: center;
   gap: clamp(1.5rem, 5vw, 4.5rem);
-  padding: clamp(1.5rem, 5.5vw, 4rem);
+  padding: clamp(1.5rem, 5vw, 3.25rem);
   background: var(--academic-tint);
   border: 1px solid var(--global-divider-color);
   border-radius: 1.5rem;
@@ -134,7 +132,7 @@ html[data-theme='dark'] #navbar {
 
 .intro h1 {
   margin: .35rem 0 1rem;
-  font-size: clamp(3.6rem, 8.4vw, 7.75rem);
+  font-size: clamp(2rem, 4.5vw, 3.25rem);
 }
 
 .section-label {
@@ -247,7 +245,6 @@ html[data-theme='dark'] #navbar {
 .contact-panel {
   overflow-wrap: anywhere;
 
-  h2 { font-size: 2rem; }
   address {
     margin: .75rem 0;
     color: var(--global-text-color-light);
@@ -277,19 +274,34 @@ html[data-theme='dark'] #navbar {
 .paper-list {
   margin-top: 1.25rem;
 
-  h2.bibliography {
-    color: var(--global-theme-color);
-    border: 0;
-    padding: 0;
-    margin: 2rem 0 .5rem;
-    text-align: left;
-    font-size: 1rem;
-    font-weight: 700;
-  }
-
   ol.bibliography > li {
     margin: 0;
   }
+}
+
+.papers-by-year {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  grid-auto-flow: row dense;
+  column-gap: clamp(1rem, 3vw, 2.25rem);
+  row-gap: .75rem;
+  margin-top: 1rem;
+
+  h3.bibliography {
+    grid-column: 2;
+    color: var(--global-theme-color);
+    margin: .75rem 0 0;
+    text-align: right;
+    font-size: clamp(1.55rem, 3.5vw, 2.5rem);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  ol.bibliography {
+    grid-column: 1;
+    margin: 0;
+  }
+
 }
 
 .paper {
@@ -341,6 +353,12 @@ html[data-theme='dark'] #navbar {
   margin-top: .55rem;
 
   p { max-width: 75ch; margin: .4rem 0 0; }
+
+  mjx-container[display="true"] {
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
 }
 
 .paper summary {
@@ -370,6 +388,18 @@ footer.sticky-bottom {
   .intro-portrait {
     margin: 0;
     max-width: 11rem;
+  }
+}
+
+@media (max-width: 540px) {
+  .papers-by-year {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: .25rem;
+
+    h3.bibliography {
+      grid-column: 1;
+      text-align: left;
+    }
   }
 }
 

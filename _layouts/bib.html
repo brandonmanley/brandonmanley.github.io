@@ -1,7 +1,9 @@
 ---
 ---
 <article class="paper" id="{{ entry.key }}">
-  <h3 class="paper-title">{{ entry.title }}</h3>
+  {% assign title_heading = 'h3' %}
+  {% if page.permalink == '/publications/' %}{% assign title_heading = 'h4' %}{% endif %}
+  <{{ title_heading }} class="paper-title">{{ entry.title | escape }}</{{ title_heading }}>
   <div class="paper-byline">
     {% assign author_count = entry.author_array | size %}
     {% if author_count > 5 %}
@@ -41,7 +43,7 @@
   </div>
   {% if entry.abstract %}
     <details class="paper-abstract">
-      <summary>Summary</summary>
+      <summary>Abstract</summary>
       <p>{{ entry.abstract }}</p>
     </details>
   {% endif %}

@@ -276,10 +276,8 @@ scholar:
   source: /_bibliography/
   bibliography: papers.bib
   bibliography_template: bib
-  # Note: if you have latex math in your bibtex, the latex filter
-  # preprocessing may conflict with MathJAX if the latter is enabled.
-  # See https://github.com/alshedivat/al-folio/issues/357.
-  # bibtex_filters: [latex, smallcaps, superscript]
+  # Preserve TeX in titles and abstracts for MathJax.
+  bibtex_filters: []
 
   replace_strings: true
   join_strings: true
@@ -291,6 +289,7 @@ scholar:
   query: "@*"
   group_by: year
   group_order: descending
+  bibliography_group_tag: h3
 
 badges: # Display different badges for your publications
   altmetric_badge: false # Altmetric badge (https://www.altmetric.com/products/altmetric-badges/)
